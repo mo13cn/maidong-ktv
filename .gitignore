@@ -14,7 +14,6 @@ captures/
 *.xml.bak
 # 曲库不再入库/发布到 Gitee(官方 Muse 同步), 整目录忽略
 database_publish/
-gradle.properties
 
 
 # Temp files

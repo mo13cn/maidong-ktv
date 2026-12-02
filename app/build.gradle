@@ -8,7 +8,9 @@ android {
     compileSdk 35
 
     defaultConfig {
-        applicationId "com.local.ktv"
+        // 复刻分支的独立包名:与原版 com.local.ktv 互不冲突,可同机共存。
+        // 注意 namespace 保持 com.local.ktv 不变(源码包结构未动),只换 applicationId。
+        applicationId "com.mo13.maidong"
         minSdk 19
         targetSdk 25
         versionCode 42
@@ -39,13 +41,19 @@ android {
         vectorDrawables.useSupportLibrary = true
     }
 
-    // 签名配置:使用已有的 ktv_keystore.jks
+    // 签名配置:复刻分支使用自己的签名密钥(不能也不该复用原作者的)。
+    // 口令放在 local.properties(已被 .gitignore 排除),不要硬编码进版本库。
     signingConfigs {
         release {
-            storeFile file("../../ktv_keystore.jks")
-            storePassword "123456"
-            keyAlias "ktv"
-            keyPassword "123456"
+            def props = new Properties()
+            def propsFile = rootProject.file("local.properties")
+            if (propsFile.exists()) {
+                propsFile.withInputStream { props.load(it) }
+            }
+            storeFile file(props.getProperty("RELEASE_STORE_FILE", "${rootDir}/../keys/yunsheng-release.jks"))
+            storePassword props.getProperty("RELEASE_STORE_PASSWORD", "")
+            keyAlias props.getProperty("RELEASE_KEY_ALIAS", "yunsheng")
+            keyPassword props.getProperty("RELEASE_KEY_PASSWORD", "")
         }
     }
 
