@@ -112,7 +112,7 @@
     <string name="ai_wakeup_hint_4">在呢</string>
     <string name="all">全部</string>
     <string name="app_crash_hint">应用发生错误，我们会尽快处理</string>
-    <string name="app_name">麦动</string>
+    <string name="app_name">云声</string>
     <string name="app_not_in_system_dir_force_exit">应用未安装在系统目录下，为了您的安全，APP禁止使用。</string>
     <string name="appstore">应用商店</string>
     <string name="appstore_empty">暂时没有任何应用</string>

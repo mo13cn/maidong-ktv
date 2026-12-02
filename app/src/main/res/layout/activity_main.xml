@@ -30,7 +30,7 @@
             android:id="@+id/text_logo"
             android:layout_width="44dp"
             android:layout_height="44dp"
-            android:contentDescription="麦动"
+            android:contentDescription="云声"
             android:scaleType="fitCenter"
             android:src="@drawable/ktv_logo" />
 
@@ -40,7 +40,7 @@
             android:layout_height="44dp"
             android:layout_marginStart="8dp"
             android:gravity="center_vertical"
-            android:text="麦动"
+            android:text="云声"
             android:textColor="#FFFFFFFF"
             android:textSize="22sp"
             android:textStyle="bold" />
@@ -593,7 +593,7 @@
                             android:layout_width="0dp"
                             android:layout_height="0dp"
                             android:visibility="gone"
-                            android:text="麦动"
+                            android:text="云声"
                             android:textColor="#FFFFD56B"
                             android:textSize="14sp"
                             android:textStyle="bold" />

@@ -6,6 +6,15 @@
 
 <p align="center"><b>电视大屏当舞台，手机扫码当点歌台 —— 开机即唱的开源 KTV</b></p>
 
+> **本仓库说明**
+> 这是 [ktv668899/maidong-ktv](https://github.com/ktv668899/maidong-ktv) 的复刻分支，改名为「云声」，仅供个人/家庭使用，**不作商用**。
+> 相对上游的改动：
+> 1. 独立包名 `com.mo13.maidong`，可与原版同机共存；
+> 2. 修复非 RFC1918 内网段（如 `18.x`、`30.x`）下**手机扫码点歌不可用**的问题：原实现只认回环 / RFC1918 / `100.64/10`，本分支改为「标准私有段 + 与本机网卡同网段」；
+> 3. 界面与手机点歌页品牌文字改为「云声」，关于页保留上游署名。
+>
+> 协议沿用上游 [LICENSE](./LICENSE)：保留原作者署名、禁止商用。
+
 <p align="center">
   <a href="https://github.com/ktv668899/maidong-ktv/releases"><img src="https://img.shields.io/github/v/tag/ktv668899/maidong-ktv?label=release&amp;style=flat-square&amp;color=2f81f7&amp;sort=semver" alt="release"></a>
   <img src="https://img.shields.io/badge/platform-Android%20TV%20%7C%20Mobile-3DDC84?style=flat-square&amp;logo=android&amp;logoColor=white" alt="platform">
