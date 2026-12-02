@@ -4,6 +4,7 @@ import android.content.Context
 import java.io.BufferedInputStream
 import java.net.Inet4Address
 import java.net.InetAddress
+import java.net.NetworkInterface
 import java.net.URI
 import java.net.ServerSocket
 import java.net.Socket
@@ -243,7 +244,47 @@ class LocalRemoteServer(private val context: Context) {
         private fun isPrivateAddress(address: InetAddress): Boolean {
             if (address.isLoopbackAddress || address.isLinkLocalAddress || address.isSiteLocalAddress) return true
             val b = address.address
-            return b.size == 4 && (b[0].toInt() and 0xff) == 100 && (b[1].toInt() and 0xc0) == 64
+            if (b.size != 4) return false
+            // RFC 6598 运营商级 NAT 段 100.64.0.0/10
+            if ((b[0].toInt() and 0xff) == 100 && (b[1].toInt() and 0xc0) == 64) return true
+            // 与本机任一同网段:兼容 18.x / 30.x 等非 RFC1918 的内网编号
+            // (部分企业网、光猫、旁路由默认使用这些段)。判定用的是本机网卡自己的掩码,
+            // 所以不会把真正的外部地址放进来。
+            return isOnLocalSubnet(b)
+        }
+
+        /** 目标 IPv4 是否落在本机任一启用中网卡的子网内(按该网卡的掩码比较)。 */
+        private fun isOnLocalSubnet(target: ByteArray): Boolean {
+            try {
+                val interfaces = NetworkInterface.getNetworkInterfaces() ?: return false
+                while (interfaces.hasMoreElements()) {
+                    val network = interfaces.nextElement()
+                    if (!network.isUp || network.isLoopback) continue
+                    for (current in network.interfaceAddresses) {
+                        val local = current.address
+                        if (local !is Inet4Address || local.isLoopbackAddress || local.isLinkLocalAddress) continue
+                        val prefix = current.networkPrefixLength.toInt()
+                        if (prefix in 1..32 && sameNetwork(target, local.address, prefix)) return true
+                    }
+                }
+            } catch (ignored: Exception) {
+            }
+            return false
+        }
+
+        /** 按前缀长度逐位比较两个 IPv4 是否同网段。 */
+        private fun sameNetwork(a: ByteArray, b: ByteArray, prefix: Int): Boolean {
+            var bits = prefix
+            var index = 0
+            while (bits >= 8) {
+                if (index >= a.size || index >= b.size || a[index] != b[index]) return false
+                bits -= 8
+                index++
+            }
+            if (bits == 0) return true
+            if (index >= a.size || index >= b.size) return false
+            val mask = (0xff shl (8 - bits)) and 0xff
+            return (a[index].toInt() and mask) == (b[index].toInt() and mask)
         }
 
         private fun error(code: String, message: String): String =
